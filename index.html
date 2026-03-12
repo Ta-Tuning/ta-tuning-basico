@@ -1027,15 +1027,20 @@ input.field-empty, select.field-empty{border-color:#C0392B!important;box-shadow:
     <label class="auth-label" for="rec-cpf">CPF cadastrado</label>
     <input class="auth-input" type="text" id="rec-cpf"
       placeholder="000.000.000-00" maxlength="14" autocomplete="username">
-    <div class="cpf-mask-hint">O link será enviado ao e-mail vinculado à sua licença</div>
+    <div class="cpf-mask-hint">🔒 O link será enviado ao e-mail vinculado à sua licença Premium</div>
   </div>
   <button class="auth-btn" id="rec-btn" onclick="enviarRecuperacao()">ENVIAR LINK DE RECUPERAÇÃO</button>
   <button class="auth-btn-back" onclick="mostrarPainel('painel-login')">← Voltar ao login</button>
   <div class="auth-error" id="rec-error"></div>
   <div class="auth-ok"    id="rec-ok"></div>
-  <div class="auth-footer">
-    TA Tuning Performance Automotiva &mdash; Tiego Marcel de Azevedo<br>
-    <span style="color:#1A3A5C">Verifique sua caixa de entrada e spam</span>
+  <div style="margin-top:16px;padding:12px 14px;background:rgba(26,60,92,.25);border:1px solid #1A3A5C;border-radius:8px;font-size:10px;color:#5A7A9A;line-height:1.6;text-align:left;">
+    <strong style="color:#7AAFD4;letter-spacing:.5px;">ℹ️ COMO FUNCIONA</strong><br>
+    Após informar seu CPF, enviaremos um link seguro para o e-mail cadastrado na sua licença.<br>
+    O link expira em <strong style="color:#E8E8E8;">1 hora</strong> e só pode ser usado uma vez.<br>
+    Verifique também a <strong style="color:#E8E8E8;">pasta de spam</strong>.
+  </div>
+  <div class="auth-footer" style="margin-top:12px;">
+    TA Tuning Performance Automotiva &mdash; Tiego Marcel de Azevedo
   </div>
 </div>
 
@@ -6340,7 +6345,7 @@ async function enviarRecuperacao(){
   const errEl = document.getElementById('rec-error');
   const okEl  = document.getElementById('rec-ok');
   errEl.classList.remove('show'); okEl.classList.remove('show');
-  if(cpfRaw.length!==11){ errEl.textContent='CPF inválido.'; errEl.classList.add('show'); return; }
+  if(cpfRaw.length!==11){ errEl.textContent='⚠️ CPF inválido. Verifique e tente novamente.'; errEl.classList.add('show'); return; }
   btn.disabled=true; btn.textContent='ENVIANDO...';
   try{
     const resp = await fetch(RESET_URL,{
@@ -6350,11 +6355,11 @@ async function enviarRecuperacao(){
     });
     const json = await resp.json();
     if(!resp.ok||!json.ok){ errEl.textContent=json.erro||'Erro ao enviar.'; errEl.classList.add('show'); }
-    else{ okEl.textContent=json.msg||'E-mail enviado! Verifique sua caixa de entrada.'; okEl.classList.add('show'); btn.textContent='E-MAIL ENVIADO ✓'; }
+    else{ okEl.innerHTML='✅ <strong>Link enviado com sucesso!</strong><br><span style="font-size:11px;opacity:.85;">Verifique sua caixa de entrada e a pasta de spam. O link expira em 1 hora.</span>'; okEl.classList.add('show'); btn.textContent='✉️ E-MAIL ENVIADO'; }
   }catch(e){
-    errEl.textContent='Erro de conexão.'; errEl.classList.add('show');
+    errEl.textContent='❌ Erro de conexão. Verifique sua internet e tente novamente.'; errEl.classList.add('show');
   }finally{
-    setTimeout(()=>{ if(btn.textContent!=='E-MAIL ENVIADO ✓'){btn.disabled=false;btn.textContent='ENVIAR LINK DE RECUPERAÇÃO';} },3000);
+    setTimeout(()=>{ if(btn.textContent!=='✉️ E-MAIL ENVIADO'){btn.disabled=false;btn.textContent='ENVIAR LINK DE RECUPERAÇÃO';} },4000);
   }
 }
 
